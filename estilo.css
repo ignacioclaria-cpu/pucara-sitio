@@ -498,3 +498,6 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .atalhos a { background: rgb(13 31 23 / .72); border-color: var(--acento); }
 .opcoes label { display: block; padding-left: 26px; text-indent: -26px; }
 .opcoes input { margin-right: 10px; }
+.galeria-minis { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+@media (max-width: 560px) { .galeria-minis { grid-template-columns: repeat(3, 1fr); row-gap: 14px; } }
+.galeria-contador { color: #fff; mix-blend-mode: normal; text-shadow: 0 1px 8px rgb(0 0 0 / .7); }
