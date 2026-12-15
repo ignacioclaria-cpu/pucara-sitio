@@ -30,8 +30,18 @@
     if (!reduzir) {
       const fila = [];
       for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
-      let k = 0;
-      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
+      // Primero 1 de cada 8 cuadros; el resto cuando la persona empieza a desplazarse
+      // (o al rato de cargar), para no competir con la primera pintura de la página.
+      const primeiros = Math.ceil(total / 8);
+      let k = 0, liberado = false;
+      const lote = () => {
+        const limite = liberado ? fila.length : primeiros;
+        for (let n = 0; n < 6 && k < limite; n++) carregar(fila[k++]);
+        if (k < limite) setTimeout(lote, 40);
+      };
+      const liberar = () => { if (liberado) return; liberado = true; removeEventListener("scroll", liberar); lote(); };
+      addEventListener("scroll", liberar, { passive: true });
+      addEventListener("load", () => setTimeout(liberar, 2500));
       lote();
     }
 
@@ -105,6 +115,22 @@
     };
     addEventListener("scroll", () => requestAnimationFrame(mover), { passive: true });
     mover();
+  }
+
+
+  /*  ── Menú hamburguesa ──────────────────────────────────────────────────  */
+  const topoM = document.querySelector(".topo"), botaoM = document.querySelector(".menu-botao");
+  if (topoM && botaoM) {
+    const abrir = (sim) => {
+      topoM.classList.toggle("aberto", sim);
+      botaoM.setAttribute("aria-expanded", sim);
+      botaoM.setAttribute("aria-label", sim ? "Cerrar menú" : "Abrir menú");
+      document.documentElement.classList.toggle("menu-aberto", sim);
+    };
+    botaoM.addEventListener("click", () => abrir(!topoM.classList.contains("aberto")));
+    topoM.querySelectorAll(".menu a").forEach((a) => a.addEventListener("click", () => abrir(false)));
+    addEventListener("keydown", (e) => { if (e.key === "Escape") abrir(false); });
+    matchMedia("(min-width: 1081px)").addEventListener("change", (e) => e.matches && abrir(false));
   }
 
   /*  ── Topo, revelar y año ────────────────────────────────────────────────  */

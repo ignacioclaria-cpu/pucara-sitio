@@ -11,18 +11,18 @@
 <meta content="assets/frames/desktop/f_0001.webp" property="og:image"/>
 <meta content="#0d1f17" name="theme-color"/>
 <link href="assets/logo.svg" rel="icon" type="image/svg+xml"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Archivo:wdth,wght@100..125,300..700&amp;display=swap" rel="stylesheet"/>
-<link as="image" href="assets/frames/desktop/f_0001.webp" rel="preload"/>
-<link href="estilo.css" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/michroma-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link as="image" href="assets/frames/desktop/f_0001.webp" rel="preload" media="(min-width: 761px)" fetchpriority="high"/>
+<link as="image" href="assets/frames/mobile/f_0001.webp" rel="preload" media="(max-width: 760px)" fetchpriority="high"/>
+<link href="estilo.min.css" rel="stylesheet"/>
 </head>
 <body>
 <header class="topo">
 <a aria-label="PUCARÁ, inicio" class="marca" href="#inicio">
-<img alt="PUCARÁ · Prevención del fuego" class="marca-logo" src="assets/logo.svg"/>
+<img decoding="async" width="936" height="230" alt="PUCARÁ · Prevención del fuego" class="marca-logo" src="assets/logo.svg"/>
 </a>
-<nav aria-label="Secciones" class="menu">
+<button class="menu-botao" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav aria-label="Secciones" class="menu" id="menu">
 <a class="menu-sec" href="#nosotros">Nosotros</a>
 <a class="menu-sec" href="#areas">Áreas</a>
 <a class="menu-sec" href="#como-funciona">Cómo funciona</a>
@@ -38,7 +38,7 @@
 <canvas aria-hidden="true" class="cine-canvas"></canvas>
 <div class="cine-vinheta"></div>
 <div aria-hidden="true" class="cine-sombra"></div>
-<div class="momento momento--texto momento--escuro" data-ate="0.08" data-de="0">
+<div class="momento momento--texto momento--escuro ativo" data-ate="0.08" data-de="0">
 <h1 class="titulo-abertura">Un incendio no siempre comienza cuando alguien está mirando.</h1>
 <p class="apoio">Soluciones tecnológicas para la prevención y respuesta inicial ante el fuego.</p>
 </div>
@@ -50,14 +50,14 @@
 <a class="botao" href="#nosotros">Conocé más</a>
 </div>
 <div aria-hidden="true" class="momento momento--logo" data-ate="1" data-de="0.8">
-<img alt="" src="assets/logo.svg"/>
+<img loading="lazy" decoding="async" width="936" height="230" alt="" src="assets/logo.svg"/>
 </div>
 <div aria-hidden="true" class="cine-dica"><span></span>Deslizá</div>
 </div>
 </section>
 
 <section class="secao" id="nosotros">
-<img alt="" class="arte arte--direita" loading="lazy" src="assets/img/nosotros.webp"/>
+<img decoding="async" width="1600" height="893" alt="" class="arte arte--direita" loading="lazy" src="assets/img/nosotros.webp" srcset="assets/img/nosotros-800.webp 800w, assets/img/nosotros.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="secao-grade">
 <div class="painel revelar">
 <span class="rotulo">01</span>
@@ -74,7 +74,7 @@
 </section>
 
 <section class="secao secao--centro secao--intro" id="areas">
-<img alt="" class="arte arte--fundo" loading="lazy" src="assets/img/areas.webp"/>
+<img decoding="async" width="1600" height="900" alt="" class="arte arte--fundo" loading="lazy" src="assets/img/areas.webp" srcset="assets/img/areas-800.webp 800w, assets/img/areas.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="painel painel--largo revelar">
 <span class="rotulo">02</span>
 <h2>¿Qué querés proteger?</h2>
@@ -84,7 +84,7 @@
 </section>
 
 <section class="secao" id="residencial">
-<img alt="" class="arte arte--direita" loading="lazy" src="assets/img/residencial.webp"/>
+<img decoding="async" width="1600" height="893" alt="" class="arte arte--direita" loading="lazy" src="assets/img/residencial.webp" srcset="assets/img/residencial-800.webp 800w, assets/img/residencial.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="secao-grade">
 <div class="painel revelar">
 <span class="rotulo">02 · A</span>
@@ -102,7 +102,7 @@
 </section>
 
 <section class="secao" id="industrial">
-<img alt="" class="arte arte--esquerda" loading="lazy" src="assets/img/industrial.webp"/>
+<img decoding="async" width="1600" height="893" alt="" class="arte arte--esquerda" loading="lazy" src="assets/img/industrial.webp" srcset="assets/img/industrial-800.webp 800w, assets/img/industrial.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="secao-grade secao-grade--direita">
 <div class="painel revelar">
 <span class="rotulo">02 · B</span>
@@ -120,7 +120,7 @@
 </section>
 
 <section class="secao" id="forestal">
-<img alt="" class="arte arte--direita" loading="lazy" src="assets/img/forestal.webp"/>
+<img decoding="async" width="1600" height="893" alt="" class="arte arte--direita" loading="lazy" src="assets/img/forestal.webp" srcset="assets/img/forestal-800.webp 800w, assets/img/forestal.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="secao-grade">
 <div class="painel revelar">
 <span class="rotulo">02 · C</span>
@@ -138,7 +138,7 @@
 </section>
 
 <section class="secao" id="como-funciona">
-<img alt="" class="arte arte--esquerda" loading="lazy" src="assets/img/funciona.webp"/>
+<img decoding="async" width="1600" height="900" alt="" class="arte arte--esquerda" loading="lazy" src="assets/img/funciona.webp" srcset="assets/img/funciona-800.webp 800w, assets/img/funciona.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="secao-grade secao-grade--direita">
 <div class="painel revelar">
 <span class="rotulo">03</span>
@@ -166,14 +166,14 @@
 <div class="galeria-palco">
 <div class="galeria-fundo" aria-hidden="true"></div>
 <figure class="galeria-item ativo" data-tipo="foto" data-src="assets/img/producto/tablero.webp" data-escuro>
-<img src="assets/img/producto/tablero.webp" alt="Disyuntor PUCARÁ instalado en el riel DIN de un tablero eléctrico, junto a las térmicas" />
+<img loading="lazy" decoding="async" width="1400" height="1400" src="assets/img/producto/tablero.webp" alt="Disyuntor PUCARÁ instalado en el riel DIN de un tablero eléctrico, junto a las térmicas" />
 </figure>
 <figure class="galeria-item" data-tipo="foto" data-src="assets/img/producto/frente.webp">
-<img src="assets/img/producto/frente.webp" alt="Disyuntor PUCARÁ visto de frente, con su etiqueta de especificaciones" loading="lazy" />
+<img decoding="async" width="1228" height="942" src="assets/img/producto/frente.webp" alt="Disyuntor PUCARÁ visto de frente, con su etiqueta de especificaciones" loading="lazy" />
 </figure>
 <figure class="galeria-item galeria-item--info interior" data-tipo="info" data-escuro>
 <div class="sobre">
-<img src="assets/img/producto/interior.webp" alt="Vista en corte del disyuntor PUCARÁ en el riel DIN, con el generador de aerosol a la vista y la cinta 3M VHB al costado" loading="lazy" />
+<img decoding="async" width="1600" height="1195" src="assets/img/producto/interior.webp" alt="Vista en corte del disyuntor PUCARÁ en el riel DIN, con el generador de aerosol a la vista y la cinta 3M VHB al costado" loading="lazy" />
 <button type="button" class="ponto" style="left:48%;top:53%" data-ponto="1" data-texto="Generador de aerosol · Se activa con llama abierta o a 170 °C y responde en menos de 6 segundos, sin dejar residuos." aria-label="Generador de aerosol">1</button>
 <button type="button" class="ponto" style="left:71%;top:49%" data-ponto="2" data-texto="Montaje doble · En riel DIN o pegado con cinta 3M VHB donde no hay riel." aria-label="Montaje doble">2</button>
 <button type="button" class="ponto" style="left:33%;top:76%" data-ponto="3" data-texto="Clip para riel DIN · Se coloca junto a las térmicas, sin herramientas especiales." aria-label="Clip para riel DIN">3</button>
@@ -183,20 +183,20 @@
 </figure>
 <figure class="galeria-item galeria-item--info medidas" data-tipo="info" data-escuro>
 <div class="sobre">
-<img src="assets/img/producto/dimensiones.webp" alt="Disyuntor PUCARÁ de frente con sus medidas: 77 mm de ancho y 66 mm de alto" loading="lazy" />
+<img decoding="async" width="1600" height="1195" src="assets/img/producto/dimensiones.webp" alt="Disyuntor PUCARÁ de frente con sus medidas: 77 mm de ancho y 66 mm de alto" loading="lazy" />
 <div class="cota cota--h" style="left:33.5%;width:33.6%;top:22%"><span>77 mm</span></div>
 <div class="cota cota--v" style="top:29.6%;height:39%;left:27%"><span>66 mm</span></div>
 </div>
 <figcaption class="info-leyenda"><b>77 × 66 × 18 mm</b> Ancho, alto y profundidad: ocupa un módulo del tablero.</figcaption>
 </figure>
 <figure class="galeria-item" data-tipo="foto" data-src="assets/img/producto/detalle.webp" data-escuro>
-<img src="assets/img/producto/detalle.webp" alt="Detalle del disyuntor PUCARÁ sobre fondo oscuro" loading="lazy" />
+<img decoding="async" width="1400" height="1400" src="assets/img/producto/detalle.webp" alt="Detalle del disyuntor PUCARÁ sobre fondo oscuro" loading="lazy" />
 </figure>
 <figure class="galeria-item" data-tipo="foto" data-src="assets/img/producto/cenital.webp">
-<img src="assets/img/producto/cenital.webp" alt="Disyuntor PUCARÁ visto desde arriba, con sus dos cables sensores" loading="lazy" />
+<img decoding="async" width="529" height="951" src="assets/img/producto/cenital.webp" alt="Disyuntor PUCARÁ visto desde arriba, con sus dos cables sensores" loading="lazy" />
 </figure>
 <figure class="galeria-item" data-tipo="foto" data-src="assets/img/producto/caja.webp">
-<img src="assets/img/producto/caja.webp" alt="Caja del auto extintor PUCARÁ de 20 gramos para tableros eléctricos" loading="lazy" />
+<img decoding="async" width="935" height="956" src="assets/img/producto/caja.webp" alt="Caja del auto extintor PUCARÁ de 20 gramos para tableros eléctricos" loading="lazy" />
 </figure>
 <figure class="galeria-item galeria-item--video" data-tipo="video">
 <div class="video-pronto">
@@ -210,13 +210,13 @@
 <span class="galeria-contador" aria-live="polite"><b>01</b> / 08</span>
 </div>
 <div class="galeria-minis" role="tablist" aria-label="Imágenes del producto">
-<button class="ativo" role="tab" aria-selected="true" type="button"><img src="assets/img/producto/tablero-mini.webp" alt="" /><span>Instalado</span></button>
-<button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/frente-mini.webp" alt="" /><span>Frente</span></button>
-<button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/interior-mini.webp" alt="" /><span>Por dentro</span></button>
-<button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/dimensiones-mini.webp" alt="" /><span>Medidas</span></button>
-<button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/detalle-mini.webp" alt="" /><span>Detalle</span></button>
-<button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/cenital-mini.webp" alt="" /><span>Sensores</span></button>
-<button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/caja-mini.webp" alt="" /><span>Caja</span></button>
+<button class="ativo" role="tab" aria-selected="true" type="button"><img loading="lazy" decoding="async" width="240" height="240" src="assets/img/producto/tablero-mini.webp" alt="" /><span>Instalado</span></button>
+<button role="tab" aria-selected="false" type="button"><img loading="lazy" decoding="async" width="240" height="184" src="assets/img/producto/frente-mini.webp" alt="" /><span>Frente</span></button>
+<button role="tab" aria-selected="false" type="button"><img loading="lazy" decoding="async" width="240" height="239" src="assets/img/producto/interior-mini.webp" alt="" /><span>Por dentro</span></button>
+<button role="tab" aria-selected="false" type="button"><img loading="lazy" decoding="async" width="240" height="239" src="assets/img/producto/dimensiones-mini.webp" alt="" /><span>Medidas</span></button>
+<button role="tab" aria-selected="false" type="button"><img loading="lazy" decoding="async" width="240" height="240" src="assets/img/producto/detalle-mini.webp" alt="" /><span>Detalle</span></button>
+<button role="tab" aria-selected="false" type="button"><img loading="lazy" decoding="async" width="134" height="240" src="assets/img/producto/cenital-mini.webp" alt="" /><span>Sensores</span></button>
+<button role="tab" aria-selected="false" type="button"><img loading="lazy" decoding="async" width="235" height="240" src="assets/img/producto/caja-mini.webp" alt="" /><span>Caja</span></button>
 <button role="tab" aria-selected="false" type="button" class="mini-video"><i aria-hidden="true" style="background: #13281f url(assets/video/como-funciona.webp) center / cover"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" fill="currentColor"/></svg></i><span>Video</span></button>
 </div>
 </div>
@@ -267,7 +267,7 @@
 <span class="rotulo">Preventa</span>
 <h3 id="preventa-titulo">Tu pedido</h3>
 <div class="pedido">
-<img src="assets/img/producto/frente-mini.webp" alt="" class="pedido-foto" />
+<img loading="lazy" decoding="async" width="240" height="184" src="assets/img/producto/frente-mini.webp" alt="" class="pedido-foto" />
 <div class="pedido-nome"><strong>Auto extintor PUCARÁ</strong><span>Para tableros eléctricos · riel DIN</span></div>
 <dl class="pedido-linhas">
 <div><dt>Unidades</dt><dd data-ped="n"></dd></div>
@@ -308,7 +308,7 @@
 </section>
 
 <section class="secao" id="cordoba">
-<img alt="" class="arte arte--direita" loading="lazy" src="assets/img/cordoba.webp"/>
+<img decoding="async" width="1600" height="893" alt="" class="arte arte--direita" loading="lazy" src="assets/img/cordoba.webp" srcset="assets/img/cordoba-800.webp 800w, assets/img/cordoba.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="secao-grade">
 <div class="painel revelar">
 <span class="rotulo">05</span>
@@ -326,7 +326,7 @@
 </section>
 
 <section class="secao" id="implementacion">
-<img alt="" class="arte arte--esquerda" loading="lazy" src="assets/img/implementacion.webp"/>
+<img decoding="async" width="1600" height="893" alt="" class="arte arte--esquerda" loading="lazy" src="assets/img/implementacion.webp" srcset="assets/img/implementacion-800.webp 800w, assets/img/implementacion.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="secao-grade secao-grade--direita">
 <div class="painel revelar">
 <span class="rotulo">06</span>
@@ -345,7 +345,7 @@
 </section>
 
 <section class="secao secao--contato" id="contacto">
-<img alt="" class="arte arte--fundo arte--suave" loading="lazy" src="assets/img/contacto.webp"/>
+<img decoding="async" width="1600" height="900" alt="" class="arte arte--fundo arte--suave" loading="lazy" src="assets/img/contacto.webp" srcset="assets/img/contacto-800.webp 800w, assets/img/contacto.webp 1600w" sizes="(max-width: 760px) 100vw, 64vw"/>
 <div class="painel painel--form revelar">
 <span class="rotulo">07</span>
 <h2>Contacto</h2>
@@ -385,7 +385,7 @@
 </main>
 <footer class="rodape">
 <div class="painel rodape-painel">
-<img alt="PUCARÁ" class="rodape-logo" src="assets/logo.svg"/>
+<img loading="lazy" decoding="async" width="936" height="230" alt="PUCARÁ" class="rodape-logo" src="assets/logo.svg"/>
 <span>Córdoba, Argentina</span>
 <a href="revendedores.html">Revendedores</a>
 <a href="preguntas.html">Preguntas frecuentes</a>
@@ -396,9 +396,9 @@
 <a aria-label="Escribinos por WhatsApp" class="whats" rel="noopener" target="_blank">
 <svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z" fill="currentColor"></path></svg>
 </a>
-<script src="config.js"></script>
-<script src="app.js"></script>
-<script src="extra.js"></script>
-<script src="productos.js"></script>
+<script src="config.min.js" defer></script>
+<script src="app.min.js" defer></script>
+<script src="extra.min.js" defer></script>
+<script src="productos.min.js" defer></script>
 </body>
 </html>
