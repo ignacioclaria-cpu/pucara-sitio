@@ -350,3 +350,5 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 }
 .cine-sombra { background: linear-gradient(to top, rgb(5 12 9 / .92) 0%, rgb(5 12 9 / .68) 40%, transparent 100%); }
 @media (max-width: 860px) { .momento--escuro + .momento--escuro { bottom: 14vh; } }
+/*  ── Ajuste: atajos de Áreas centrados al pie del panel ─────────────── */
+.atalhos { justify-content: center; margin-top: clamp(28px, 3vw, 40px); }
