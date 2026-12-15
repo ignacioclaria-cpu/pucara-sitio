@@ -23,6 +23,7 @@
 
     const ir = (i) => {
       atual = (i + itens.length) % itens.length;
+      palco.classList.remove("lupa");
       itens.forEach((it, k) => it.classList.toggle("ativo", k === atual));
       minis.forEach((m, k) => { m.classList.toggle("ativo", k === atual); m.setAttribute("aria-selected", k === atual); });
       const it = itens[atual];
@@ -51,7 +52,7 @@
 
     // Lupa: la foto sigue al puntero
     palco.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || !matchMedia("(hover: hover)").matches || e.target.closest(".galeria-seta")) return;
       const img = $(".galeria-item.ativo img", gal);
       if (!img) return;
       const r = palco.getBoundingClientRect();

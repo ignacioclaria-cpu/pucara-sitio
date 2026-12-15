@@ -501,3 +501,13 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .galeria-minis { grid-template-columns: repeat(6, 1fr); gap: 10px; }
 @media (max-width: 560px) { .galeria-minis { grid-template-columns: repeat(3, 1fr); row-gap: 14px; } }
 .galeria-contador { color: #fff; mix-blend-mode: normal; text-shadow: 0 1px 8px rgb(0 0 0 / .7); }
+/* Las fotos se ven completas: sin zoom automático, con aire alrededor */
+.galeria-item { padding: 3%; }
+.galeria-item img, .galeria-item.ativo img { transform: none; transition: transform .35s var(--ease); }
+.galeria-item[data-src*="tablero"], .galeria-item[data-src*="detalle"] { padding: 0; }
+.galeria-palco.lupa .galeria-item.ativo img { transform: scale(1.9); }
+.galeria-fundo { opacity: .35; }
+.galeria-item { padding: 0; }
+.galeria-item img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; }
+.galeria-item[data-src*="tablero"] img, .galeria-item[data-src*="detalle"] img { inset: 0; width: 100%; height: 100%; }
+.galeria-fundo { display: none; }
