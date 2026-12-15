@@ -26,6 +26,7 @@
 <a class="menu-sec" href="#nosotros">Nosotros</a>
 <a class="menu-sec" href="#areas">Áreas</a>
 <a class="menu-sec" href="#como-funciona">Cómo funciona</a>
+<a class="menu-sec" href="#productos">Productos</a>
 <a class="menu-sec" href="#revendedores">Revendedores</a>
 <a class="menu-sec" href="#preguntas">Preguntas frecuentes</a>
 <a class="menu-cta" href="#contacto">Contacto</a>
@@ -152,11 +153,116 @@
 </div>
 </section>
 
+<section class="secao secao--produto" id="productos">
+<div class="produto">
+<header class="produto-cabeca revelar">
+<span class="rotulo">04 · Preventa</span>
+<h2>Auto extintor para tableros eléctricos</h2>
+<p>El disyuntor PUCARÁ se monta en el riel DIN junto a tus térmicas. Si se inicia fuego en el tablero, se activa solo y libera agente extintor sobre el foco. Reservalo ahora con precio de preventa.</p>
+</header>
+
+<div class="produto-grade">
+<div class="galeria revelar" data-galeria>
+<div class="galeria-palco">
+<div class="galeria-fundo" aria-hidden="true"></div>
+<figure class="galeria-item ativo" data-tipo="foto" data-src="assets/img/producto/frente.webp">
+<img src="assets/img/producto/frente.webp" alt="Disyuntor PUCARÁ visto de frente, con su etiqueta de especificaciones" />
+</figure>
+<figure class="galeria-item" data-tipo="foto" data-src="assets/img/producto/cenital.webp">
+<img src="assets/img/producto/cenital.webp" alt="Disyuntor PUCARÁ visto desde arriba, con sus dos cables sensores" loading="lazy" />
+</figure>
+<figure class="galeria-item" data-tipo="foto" data-src="assets/img/producto/caja.webp">
+<img src="assets/img/producto/caja.webp" alt="Caja del auto extintor PUCARÁ de 20 gramos para tableros eléctricos" loading="lazy" />
+</figure>
+<figure class="galeria-item galeria-item--video" data-tipo="video">
+<div class="video-pronto">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 15.5v17l14-8.5z" fill="currentColor"/></svg>
+<strong>Cómo funciona</strong>
+<span>Muy pronto vas a ver el dispositivo en acción.</span>
+</div>
+</figure>
+<button class="galeria-seta galeria-seta--ant" type="button" aria-label="Imagen anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<button class="galeria-seta galeria-seta--prox" type="button" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<span class="galeria-contador" aria-live="polite"><b>01</b> / 04</span>
+</div>
+<div class="galeria-minis" role="tablist" aria-label="Imágenes del producto">
+<button class="ativo" role="tab" aria-selected="true" type="button"><img src="assets/img/producto/frente-mini.webp" alt="" /><span>Frente</span></button>
+<button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/cenital-mini.webp" alt="" /><span>Sensores</span></button>
+<button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/caja-mini.webp" alt="" /><span>Caja</span></button>
+<button role="tab" aria-selected="false" type="button" class="mini-video"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" fill="currentColor"/></svg></i><span>Video</span></button>
+</div>
+</div>
+
+<div class="produto-info revelar">
+<ul class="ficha">
+<li><b>Montaje</b><span>Riel DIN, en el tablero</span></li>
+<li><b>Activación</b><span>Automática, con llama abierta o a 170 °C</span></li>
+<li><b>Funcionamiento</b><span>De −50 °C a +90 °C</span></li>
+<li><b>Agente</b><span>20 g de aerosol extintor</span></li>
+<li><b>Mantenimiento</b><span>No requiere</span></li>
+<li><b>Norma</b><span>EN 15276-1 y 15276-2:2019</span></li>
+</ul>
+
+<div class="calc" data-calc>
+<div class="calc-topo">
+<span class="calc-rotulo">Calculá tu pedido</span>
+<span class="calc-tipo" data-calc-tipo>Minorista</span>
+</div>
+<div class="calc-qtd">
+<button type="button" class="calc-menos" aria-label="Restar una unidad">−</button>
+<label class="sr" for="calc-n">Unidades</label>
+<input id="calc-n" type="number" inputmode="numeric" min="1" max="5000" value="1" />
+<span>unidades</span>
+<button type="button" class="calc-mais" aria-label="Sumar una unidad">+</button>
+</div>
+<input class="calc-faixa" type="range" min="1" max="600" value="1" aria-label="Elegí la cantidad de unidades" />
+<ol class="escalones" data-escalones></ol>
+<dl class="calc-res">
+<div><dt>Precio por unidad</dt><dd data-calc-unit>$ 45.000</dd></div>
+<div><dt>Total</dt><dd data-calc-total class="calc-total">$ 45.000</dd></div>
+<div class="calc-ahorro"><dt>Ahorrás</dt><dd data-calc-ahorro>$ 0</dd></div>
+<div><dt>Seña para reservar (20%)</dt><dd data-calc-sena>$ 9.000</dd></div>
+</dl>
+<p class="calc-dica" data-calc-dica></p>
+<button class="botao" type="button" data-abrir-preventa>Reservar en preventa</button>
+</div>
+</div>
+</div>
+
+<div class="preventa" id="preventa" hidden>
+<h3>Solicitud de preventa</h3>
+<p class="preventa-resumo" data-preventa-resumo></p>
+<form class="form form--preventa" novalidate>
+<div class="campo"><label for="p-nome">Nombre</label><input id="p-nome" name="nombre" autocomplete="given-name" required /></div>
+<div class="campo"><label for="p-sobrenome">Apellido</label><input id="p-sobrenome" name="apellido" autocomplete="family-name" required /></div>
+<div class="campo"><label for="p-tel">Teléfono / WhatsApp</label><input id="p-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+<div class="campo"><label for="p-email">Correo electrónico</label><input id="p-email" name="email" type="email" autocomplete="email" required /></div>
+<div class="campo campo--inteiro"><label for="p-dir">Dirección (calle, número, localidad y provincia)</label><input id="p-dir" name="direccion" autocomplete="street-address" required /></div>
+<fieldset class="campo campo--inteiro opcoes">
+<legend>Tipo de compra</legend>
+<label><input type="radio" name="tipo" value="Minorista" checked /> Minorista</label>
+<label><input type="radio" name="tipo" value="Mayorista" /> Mayorista (50 unidades o más)</label>
+</fieldset>
+<div class="campo"><label for="p-qtd">Unidades</label><input id="p-qtd" name="unidades" type="number" min="1" inputmode="numeric" required /></div>
+<div class="campo"><label>Total estimado</label><output class="preventa-total" data-preventa-total>$ 45.000</output></div>
+<fieldset class="campo campo--inteiro opcoes">
+<legend>Forma de reserva</legend>
+<label><input type="radio" name="pago" value="Seña 20% con Mercado Pago" checked /> Pagar la seña del 20% con Mercado Pago <em data-preventa-sena></em></label>
+<label><input type="radio" name="pago" value="Prefiero que me contacten" /> Prefiero que me contacten antes de pagar</label>
+</fieldset>
+<input aria-hidden="true" autocomplete="off" class="pote" name="_honey" tabindex="-1" type="text" />
+<button class="botao campo--inteiro" type="submit">Enviar solicitud de preventa</button>
+<p aria-live="polite" class="form-status campo--inteiro" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+
 <section class="secao" id="cordoba">
 <img alt="" class="arte arte--direita" loading="lazy" src="assets/img/cordoba.webp"/>
 <div class="secao-grade">
 <div class="painel revelar">
-<span class="rotulo">04</span>
+<span class="rotulo">05</span>
 <h2>El fuego en Córdoba</h2>
 <p>En los últimos dos años, en la provincia:</p>
 <div class="numeros">
@@ -174,7 +280,7 @@
 <img alt="" class="arte arte--esquerda" loading="lazy" src="assets/img/implementacion.webp"/>
 <div class="secao-grade secao-grade--direita">
 <div class="painel revelar">
-<span class="rotulo">05</span>
+<span class="rotulo">06</span>
 <h2>Prevención en simples pasos</h2>
 <p>Así incorporamos PUCARÁ en industrias, campos y territorios.</p>
 <ol class="passos">
@@ -192,7 +298,7 @@
 <section class="secao secao--centro" id="revendedores">
 <img alt="" class="arte arte--fundo arte--suave" loading="lazy" src="assets/img/revendedores.webp"/>
 <div class="painel painel--largo revelar">
-<span class="rotulo">06</span>
+<span class="rotulo">07</span>
 <h2>Convertite en revendedor PUCARÁ</h2>
 <p>Incorporá nuestros productos y ofrecé a tus clientes tecnología aplicada a la prevención y respuesta frente al fuego.</p>
 <a class="botao" href="https://wa.me/5493513543444?text=Hola%2C%20quiero%20conocer%20la%20propuesta%20para%20revendedores%20de%20PUCAR%C3%81" rel="noopener" target="_blank">Quiero conocer la propuesta</a>
@@ -202,7 +308,7 @@
 <section class="secao secao--centro" id="preguntas">
 <img alt="" class="arte arte--fundo arte--suave" loading="lazy" src="assets/img/areas.webp"/>
 <div class="painel painel--faq revelar">
-<span class="rotulo">07</span>
+<span class="rotulo">08</span>
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
 <details><summary>¿Dónde se instala?</summary><p>Los disyuntores se colocan dentro del tablero eléctrico, junto a las llaves térmicas, tanto en viviendas como en industrias. Los dispositivos forestales tienen tres usos: apoyados en el suelo, para que hagan de barrera cuando el fuego avanza; lanzados a mano por el bombero sobre la línea del fuego; y arrojados desde un dron de carga, para llegar al fuego más profundo.</p></details>
@@ -220,7 +326,7 @@
 <section class="secao secao--contato" id="contacto">
 <img alt="" class="arte arte--fundo arte--suave" loading="lazy" src="assets/img/contacto.webp"/>
 <div class="painel painel--form revelar">
-<span class="rotulo">08</span>
+<span class="rotulo">09</span>
 <h2>Contacto</h2>
 <p>Contanos qué querés proteger y te respondemos a la brevedad.</p>
 <div class="contato-dados">
@@ -270,5 +376,6 @@
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="extra.js"></script>
+<script src="productos.js"></script>
 </body>
 </html>

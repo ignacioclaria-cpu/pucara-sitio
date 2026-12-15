@@ -115,8 +115,11 @@
     topo && topo.classList.toggle("rolou", scrollY > 40);
     whats && whats.classList.toggle("visivel", scrollY > innerHeight * 0.6 && !formNaTela);
   };
-  const formEl = document.querySelector(".form");
-  if (formEl) new IntersectionObserver(([e]) => { formNaTela = e.isIntersecting; aoRolar(); }).observe(formEl);
+  const visiveis = new Set();
+  document.querySelectorAll(".form").forEach((f) => new IntersectionObserver(([e]) => {
+    e.isIntersecting ? visiveis.add(f) : visiveis.delete(f);
+    formNaTela = visiveis.size > 0; aoRolar();
+  }).observe(f));
   addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
 
@@ -133,7 +136,7 @@
   }
 
   /*  ── Formulario → correo electrónico ────────────────────────────────────────────────  */
-  const form = document.querySelector(".form");
+  const form = document.querySelector(".form:not(.form--preventa)");
   if (form && S.contato) {
     const status = form.querySelector(".form-status");
     const botao = form.querySelector("button[type=submit]");

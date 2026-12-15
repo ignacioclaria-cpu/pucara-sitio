@@ -13,6 +13,25 @@ window.SITE = {
     assunto: "Nuevo contacto desde el sitio web de PUCARÁ",
   },
 
+  // Preventa del disyuntor. Precios en pesos argentinos.
+  producto: {
+    nome: "Auto extintor PUCARÁ para tableros eléctricos",
+    precoMinorista: 45000,
+    // Escalones mayoristas: desde "min" unidades se aplica "desconto" (0.20 = 20%)
+    escalones: [
+      { min: 50, desconto: 0.20 },
+      { min: 100, desconto: 0.30 },
+      { min: 500, desconto: 0.40 },
+    ],
+    sena: 0.20,
+    // Link de pago de Mercado Pago para la seña (a definir). Si queda vacío,
+    // la solicitud se envía por correo y PUCARÁ le manda el link de pago al cliente.
+    mercadoPagoLink: "",
+    // Video de cómo funciona (a futuro), por ejemplo "assets/video/como-funciona.mp4"
+    video: "",
+    assunto: "Nueva solicitud de PREVENTA desde el sitio de PUCARÁ",
+  },
+
   frames: {
     total: 160,
     desktop: "assets/frames/desktop/f_{n}.webp",
