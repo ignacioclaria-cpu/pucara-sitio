@@ -28,11 +28,14 @@
       minis.forEach((m, k) => { m.classList.toggle("ativo", k === atual); m.setAttribute("aria-selected", k === atual); });
       const it = itens[atual];
       palco.classList.toggle("e-video", it.dataset.tipo === "video");
+      palco.classList.toggle("e-escuro", it.hasAttribute("data-escuro"));
+      palco.classList.toggle("e-info", it.dataset.tipo === "info");
       if (it.dataset.src) fundo.style.backgroundImage = `url("${it.dataset.src}")`;
       contador.textContent = String(atual + 1).padStart(2, "0");
       $$("video", gal).forEach((v) => { if (!it.contains(v)) v.pause(); else v.play().catch(() => {}); });
     };
     const parar = () => { tocou = true; clearInterval(auto); };
+    addEventListener("pucara:parar-galeria", parar);
     minis.forEach((m, k) => m.addEventListener("click", () => { parar(); ir(k); }));
     $(".galeria-seta--ant", gal).addEventListener("click", () => { parar(); ir(atual - 1); });
     $(".galeria-seta--prox", gal).addEventListener("click", () => { parar(); ir(atual + 1); });
@@ -52,7 +55,7 @@
 
     // Lupa: la foto sigue al puntero
     palco.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || !matchMedia("(hover: hover)").matches || e.target.closest(".galeria-seta")) return;
+      if (e.pointerType !== "mouse" || !matchMedia("(hover: hover)").matches || e.target.closest(".galeria-seta") || palco.classList.contains("e-info")) return;
       const img = $(".galeria-item.ativo img", gal);
       if (!img) return;
       const r = palco.getBoundingClientRect();
@@ -62,27 +65,32 @@
     palco.addEventListener("pointerleave", () => palco.classList.remove("lupa"));
 
     // Avanza solo mientras se ve y nadie la tocó (sin incluir el video)
-    const fotos = itens.filter((i) => i.dataset.tipo === "foto").length;
     new IntersectionObserver(([e]) => {
       clearInterval(auto);
       if (e.isIntersecting && !tocou && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        auto = setInterval(() => ir((atual + 1) % fotos), 4200);
+        auto = setInterval(() => { let k = (atual + 1) % itens.length; if (itens[k].dataset.tipo === "video") k = 0; ir(k); }, 4200);
       }
     }, { threshold: 0.5 }).observe(palco);
     ir(0);
   }
 
   /*  ── Puntos del corte ───────────────────────────────────────────────────  */
-  const fig = $(".interior");
+  const fig = $(".galeria-item.interior");
   if (fig) {
-    const marcar = (k) => $$("[data-ponto]", fig).forEach((el) => el.classList.toggle("ativo", el.dataset.ponto === k));
-    $$("[data-ponto]", fig).forEach((el) => {
-      el.addEventListener("mouseenter", () => marcar(el.dataset.ponto));
-      el.addEventListener("click", () => marcar(el.dataset.ponto));
-      el.addEventListener("focus", () => marcar(el.dataset.ponto));
+    const leyenda = $(".info-leyenda", fig);
+    const marcar = (el) => {
+      $$(".ponto", fig).forEach((p) => p.classList.toggle("ativo", p === el));
+      const [t, d] = el.dataset.texto.split(" · ");
+      leyenda.innerHTML = `<b>${el.dataset.ponto} · ${t}</b> ${d}`;
+    };
+    $$(".ponto", fig).forEach((el) => {
+      el.addEventListener("mouseenter", () => marcar(el));
+      el.addEventListener("click", (e) => { e.stopPropagation(); tocouPonto(); marcar(el); });
+      el.addEventListener("focus", () => marcar(el));
     });
-    marcar("1");
+    marcar($(".ponto", fig));
   }
+  function tocouPonto() { window.dispatchEvent(new Event("pucara:parar-galeria")); }
 
   /*  ── Calculadora ─────────────────────────────────────────────────────────  */
   const calc = $("[data-calc]");

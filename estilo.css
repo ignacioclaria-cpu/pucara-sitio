@@ -593,3 +593,21 @@ dialog.preventa::backdrop { background: rgb(5 12 9 / .72); backdrop-filter: blur
 .galeria-item--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0a1712; }
 @media (max-width: 960px) { .produto-detalhe { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .legenda { grid-template-columns: 1fr; } .ponto { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 12px; } }
+
+/*  ── Láminas de información dentro de la galería ─────────────────────── */
+.galeria-palco.e-escuro { background: #0d1f17; }
+.galeria-palco.e-info { cursor: default; }
+.galeria-item--info { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 10px; padding: 0 0 8%; }
+.galeria-item--info .sobre { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+.galeria-item--info .sobre img { position: static; inset: auto; width: 100%; height: 100%; object-fit: cover; transform: none !important;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 62%, transparent 100%); }
+.info-leyenda { padding: 0 clamp(16px, 4%, 32px); min-height: 3em; font-size: clamp(13px, 1vw, 15px); color: var(--texto-suave); text-align: center; }
+.info-leyenda b { color: var(--texto); font-weight: 600; }
+.galeria-item--info .galeria-contador { display: none; }
+.galeria-minis { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 560px) { .galeria-minis { grid-template-columns: repeat(4, 1fr); gap: 8px; } .galeria-minis button { font-size: 9px; } }
+.galeria-item--info .info-leyenda b { font-family: var(--fonte-texto); font-size: inherit; color: var(--texto); font-weight: 600; }
+.medidas .info-leyenda b { color: var(--acento); }
+.galeria-palco.e-info .galeria-contador, .galeria-palco.e-video .galeria-contador { top: 14px; bottom: auto; }
+@media (max-width: 560px) { .info-leyenda { font-size: 12px; line-height: 1.45; } .galeria-item--info { gap: 6px; padding-bottom: 4%; } }
+.medidas .info-leyenda b { display: block; }
