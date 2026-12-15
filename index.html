@@ -197,14 +197,16 @@
 <button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/detalle-mini.webp" alt="" /><span>Detalle</span></button>
 <button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/cenital-mini.webp" alt="" /><span>Sensores</span></button>
 <button role="tab" aria-selected="false" type="button"><img src="assets/img/producto/caja-mini.webp" alt="" /><span>Caja</span></button>
-<button role="tab" aria-selected="false" type="button" class="mini-video"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" fill="currentColor"/></svg></i><span>Video</span></button>
+<button role="tab" aria-selected="false" type="button" class="mini-video"><i aria-hidden="true" style="background: #13281f url(assets/video/como-funciona.webp) center / cover"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" fill="currentColor"/></svg></i><span>Video</span></button>
 </div>
 </div>
 
 <div class="produto-info revelar">
 <ul class="ficha">
-<li><b>Montaje</b><span>Riel DIN, en el tablero</span></li>
+<li><b>Montaje</b><span>Riel DIN o cinta 3M VHB</span></li>
+<li><b>Medidas</b><span>77 × 66 × 18 mm</span></li>
 <li><b>Activación</b><span>Automática, con llama abierta o a 170 °C</span></li>
+<li><b>Respuesta</b><span>Menos de 6 segundos</span></li>
 <li><b>Funcionamiento</b><span>De −50 °C a +90 °C</span></li>
 <li><b>Agente</b><span>20 g de aerosol extintor</span></li>
 <li><b>Mantenimiento</b><span>No requiere</span></li>
@@ -239,9 +241,57 @@
 </div>
 </div>
 
-<div class="preventa" id="preventa" hidden>
-<h3>Solicitud de preventa</h3>
-<p class="preventa-resumo" data-preventa-resumo></p>
+<div class="produto-detalhe">
+<header class="detalhe-cabeca revelar">
+<h3>Por dentro y a medida</h3>
+<p>Un generador de aerosol extintor dentro de una carcasa del tamaño de una térmica.</p>
+</header>
+<figure class="interior revelar">
+<div class="interior-palco">
+<img src="assets/img/producto/interior.webp" alt="Vista en corte del disyuntor PUCARÁ en el riel DIN, con el generador de aerosol a la vista y la cinta 3M VHB al costado" loading="lazy" />
+<button type="button" class="ponto" style="left:48%;top:53%" data-ponto="1" aria-label="Generador de aerosol">1</button>
+<button type="button" class="ponto" style="left:71%;top:49%" data-ponto="2" aria-label="Cinta 3M VHB">2</button>
+<button type="button" class="ponto" style="left:33%;top:76%" data-ponto="3" aria-label="Clip para riel DIN">3</button>
+<button type="button" class="ponto" style="left:13%;top:55%" data-ponto="4" aria-label="Cable sensor">4</button>
+</div>
+<figcaption>
+<ol class="legenda">
+<li data-ponto="1"><b>Generador de aerosol</b><span>Se activa con llama abierta o a 170 °C y responde en menos de 6 segundos. El aerosol no deja residuos.</span></li>
+<li data-ponto="2"><b>Montaje doble</b><span>En riel DIN o pegado con cinta 3M VHB donde no hay riel.</span></li>
+<li data-ponto="3"><b>Clip para riel DIN</b><span>Se coloca junto a las térmicas, sin herramientas especiales.</span></li>
+<li data-ponto="4"><b>Cable sensor</b><span>Lleva la detección del calor a los puntos críticos del tablero.</span></li>
+</ol>
+</figcaption>
+</figure>
+<figure class="medidas revelar">
+<div class="medidas-palco">
+<img src="assets/img/producto/dimensiones.webp" alt="Disyuntor PUCARÁ de frente sobre fondo verde oscuro" loading="lazy" />
+<div class="cota cota--h" style="left:33.5%;width:33.6%;top:22%"><span>77 mm</span></div>
+<div class="cota cota--v" style="top:29.6%;height:39%;left:27%"><span>66 mm</span></div>
+</div>
+<figcaption><b>77 × 66 × 18 mm</b><span>Ancho, alto y profundidad: ocupa un módulo del tablero.</span></figcaption>
+</figure>
+</div>
+
+<dialog class="preventa" id="preventa" aria-labelledby="preventa-titulo">
+<div class="preventa-corpo">
+<button class="preventa-fechar" type="button" aria-label="Cerrar" data-fechar-preventa><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<span class="rotulo">Preventa</span>
+<h3 id="preventa-titulo">Tu pedido</h3>
+<div class="pedido">
+<img src="assets/img/producto/frente-mini.webp" alt="" class="pedido-foto" />
+<div class="pedido-nome"><strong>Auto extintor PUCARÁ</strong><span>Para tableros eléctricos · riel DIN</span></div>
+<dl class="pedido-linhas">
+<div><dt>Unidades</dt><dd data-ped="n"></dd></div>
+<div><dt>Tipo de compra</dt><dd data-ped="tipo"></dd></div>
+<div><dt>Precio por unidad</dt><dd data-ped="unit"></dd></div>
+<div><dt>Descuento</dt><dd data-ped="desc"></dd></div>
+<div class="pedido-ahorro"><dt>Ahorrás</dt><dd data-ped="ahorro"></dd></div>
+<div class="pedido-total"><dt>Total</dt><dd data-ped="total"></dd></div>
+<div class="pedido-sena"><dt>Seña para reservar (20%)</dt><dd data-ped="sena"></dd></div>
+</dl>
+</div>
+<h4>Tus datos</h4>
 <form class="form form--preventa" novalidate>
 <div class="campo"><label for="p-nome">Nombre</label><input id="p-nome" name="nombre" autocomplete="given-name" required /></div>
 <div class="campo"><label for="p-sobrenome">Apellido</label><input id="p-sobrenome" name="apellido" autocomplete="family-name" required /></div>
@@ -265,6 +315,7 @@
 <p aria-live="polite" class="form-status campo--inteiro" role="status"></p>
 </form>
 </div>
+</dialog>
 </div>
 </section>
 

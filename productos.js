@@ -18,7 +18,7 @@
 
     if (P.video) {
       const v = $(".galeria-item--video", gal);
-      v.innerHTML = `<video src="${P.video}" controls playsinline preload="metadata"></video>`;
+      v.innerHTML = `<video src="${P.video}" ${P.videoPoster ? `poster="${P.videoPoster}"` : ""} controls playsinline muted preload="metadata"></video>`;
     }
 
     const ir = (i) => {
@@ -30,7 +30,7 @@
       palco.classList.toggle("e-video", it.dataset.tipo === "video");
       if (it.dataset.src) fundo.style.backgroundImage = `url("${it.dataset.src}")`;
       contador.textContent = String(atual + 1).padStart(2, "0");
-      $$("video", gal).forEach((v) => { if (!it.contains(v)) v.pause(); });
+      $$("video", gal).forEach((v) => { if (!it.contains(v)) v.pause(); else v.play().catch(() => {}); });
     };
     const parar = () => { tocou = true; clearInterval(auto); };
     minis.forEach((m, k) => m.addEventListener("click", () => { parar(); ir(k); }));
@@ -70,6 +70,18 @@
       }
     }, { threshold: 0.5 }).observe(palco);
     ir(0);
+  }
+
+  /*  ── Puntos del corte ───────────────────────────────────────────────────  */
+  const fig = $(".interior");
+  if (fig) {
+    const marcar = (k) => $$("[data-ponto]", fig).forEach((el) => el.classList.toggle("ativo", el.dataset.ponto === k));
+    $$("[data-ponto]", fig).forEach((el) => {
+      el.addEventListener("mouseenter", () => marcar(el.dataset.ponto));
+      el.addEventListener("click", () => marcar(el.dataset.ponto));
+      el.addEventListener("focus", () => marcar(el.dataset.ponto));
+    });
+    marcar("1");
   }
 
   /*  ── Calculadora ─────────────────────────────────────────────────────────  */
@@ -143,17 +155,27 @@
     pf.elements.tipo.value = c.tipo;
     $("[data-preventa-total]", preventa).textContent = pesos(c.total);
     $("[data-preventa-sena]", preventa).textContent = `(${pesos(c.sena)})`;
-    $("[data-preventa-resumo]", preventa).textContent =
-      `${c.n} ${c.n === 1 ? "unidad" : "unidades"} · ${c.tipo} · ${pesos(c.unit)} por unidad · total ${pesos(c.total)}` +
-      (c.ahorro > 0 ? ` · ahorrás ${pesos(c.ahorro)}` : "");
+    const v = {
+      n: `${c.n} ${c.n === 1 ? "unidad" : "unidades"}`, tipo: c.tipo, unit: pesos(c.unit),
+      desc: c.e.desconto ? `−${Math.round(c.e.desconto * 100)}%` : "Precio de lista",
+      ahorro: pesos(c.ahorro), total: pesos(c.total), sena: pesos(c.sena),
+    };
+    $$("[data-ped]", preventa).forEach((d) => (d.textContent = v[d.dataset.ped]));
+    $(".pedido-ahorro", preventa).hidden = !(c.ahorro > 0);
   }
 
+  const fechar = () => { preventa.classList.remove("aberta"); setTimeout(() => preventa.close(), 250); };
   $("[data-abrir-preventa]", calc).addEventListener("click", () => {
-    preventa.hidden = false;
+    pintar(n);
+    if (typeof preventa.showModal === "function") preventa.showModal(); else preventa.setAttribute("open", "");
+    document.documentElement.classList.add("modal-aberto");
     requestAnimationFrame(() => preventa.classList.add("aberta"));
-    preventa.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => pf.elements.nombre.focus({ preventScroll: true }), 700);
+    setTimeout(() => pf.elements.nombre.focus({ preventScroll: true }), 300);
   });
+  $("[data-fechar-preventa]", preventa).addEventListener("click", fechar);
+  preventa.addEventListener("click", (e) => { if (e.target === preventa) fechar(); });
+  preventa.addEventListener("cancel", (e) => { e.preventDefault(); fechar(); });
+  preventa.addEventListener("close", () => document.documentElement.classList.remove("modal-aberto"));
 
   if (pf) {
     pf.elements.unidades.addEventListener("input", (e) => e.target.value && pintar(e.target.value, "form"));

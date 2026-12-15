@@ -28,7 +28,8 @@ window.SITE = {
     // la solicitud se envía por correo y PUCARÁ le manda el link de pago al cliente.
     mercadoPagoLink: "",
     // Video de cómo funciona (a futuro), por ejemplo "assets/video/como-funciona.mp4"
-    video: "",
+    video: "assets/video/como-funciona.mp4",
+    videoPoster: "assets/video/como-funciona.webp",
     assunto: "Nueva solicitud de PREVENTA desde el sitio de PUCARÁ",
   },
 
