@@ -511,3 +511,13 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .galeria-item img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; }
 .galeria-item[data-src*="tablero"] img, .galeria-item[data-src*="detalle"] img { inset: 0; width: 100%; height: 100%; }
 .galeria-fundo { display: none; }
+/* Escalón activo bien marcado */
+.escalones li { transition: opacity .4s; }
+.escalones:has(li.ativo) li:not(.ativo) { opacity: .5; }
+.escalones li:not(.ativo):hover { opacity: 1; }
+.escalones button { padding-left: 10px; transition: color .3s, border-color .3s, background .4s; }
+.escalones li.ativo button { border-top: 4px solid var(--acento); background: linear-gradient(to bottom, color-mix(in srgb, var(--acento) 22%, transparent), transparent 85%); }
+.escalones li.ativo b { color: var(--acento); font-size: 19px; }
+.escalones li.ativo em { color: var(--acento-texto); background: var(--acento); justify-self: start; padding: 1px 8px; border-radius: 999px; font-size: 12px; }
+.escalones li.ativo .esc-nome::after { content: " · Tu precio"; color: var(--acento); font-weight: 700; }
+.escalones li.ativo .esc-nome::after { content: "Tu precio"; display: block; font-size: 10px; letter-spacing: .2em; }
