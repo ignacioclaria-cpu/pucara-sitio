@@ -635,3 +635,11 @@ html.menu-aberto .whats { opacity: 0; pointer-events: none; }
   .menu a.menu-sec:hover, .menu a.atual { color: var(--acento); opacity: 1; }
   .menu .menu-cta { margin-top: 24px; font-size: 15px; padding: 12px 22px; background: var(--acento); color: var(--acento-texto); border: 0; }
 }
+
+/* Preventa destacada en el menú */
+.menu a.menu-destaque { color: var(--acento); opacity: 1; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.menu a.menu-destaque::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 0 color-mix(in srgb, var(--acento) 60%, transparent); animation: brasa-pulso 2.2s ease-out infinite; }
+.menu a.menu-destaque:hover { color: #ff6a33; }
+@keyframes brasa-pulso { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--acento) 60%, transparent); } 70%,100% { box-shadow: 0 0 0 9px transparent; } }
+@media (max-width: 1080px) { .menu a.menu-sec.menu-destaque { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { .menu a.menu-destaque::before { animation: none; } }
