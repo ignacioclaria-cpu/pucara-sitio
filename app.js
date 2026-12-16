@@ -155,6 +155,21 @@
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  /*  ── Medición (Píxel de Meta y Google Analytics 4) ─────────────────────────  */
+  const A = S.analitica || {};
+  if (A.metaPixel) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", A.metaPixel); window.fbq("track", "PageView");
+  }
+  if (A.ga4) {
+    const g = document.createElement("script"); g.async = true; g.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(A.ga4)}`;
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date()); window.gtag("config", A.ga4);
+  }
+
   /*  ── WhatsApp ───────────────────────────────────────────────────────────  */
   if (whats && S.whatsapp) {
     const num = String(S.whatsapp.numero || "").replace(/\D/g, "");

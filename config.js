@@ -33,6 +33,19 @@ window.SITE = {
     assunto: "Nueva solicitud de PREVENTA desde el sitio de PUCARÁ",
   },
 
+  // Medición de la pauta. Pegá los IDs cuando los tengas (quedan vacíos = no se carga nada).
+  analitica: {
+    metaPixel: "",   // ej. "123456789012345"
+    ga4: "",         // ej. "G-XXXXXXXXXX"
+  },
+
+  // Landing /preventa: meta de unidades y reservas confirmadas (actualizar a mano).
+  // Si "reservadas" queda en null, la barra de avance no se muestra.
+  meta: {
+    objetivo: 3000,
+    reservadas: null,
+  },
+
   frames: {
     total: 160,
     desktop: "assets/frames/desktop/f_{n}.webp",

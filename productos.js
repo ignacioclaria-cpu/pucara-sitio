@@ -5,6 +5,23 @@
   const $ = (sel, raiz = document) => raiz.querySelector(sel);
   const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
   const pesos = (n) => "$ " + Math.round(n).toLocaleString("es-AR");
+  // Prefijo de rutas para páginas en subcarpetas (ej. /preventa/ usa data-base="../")
+  const B = document.documentElement.dataset.base || "";
+
+  // Medición: Píxel de Meta y Google Analytics, si están cargados
+  const medir = (fb, ga, p = {}) => {
+    try { window.fbq && window.fbq("track", fb, p); } catch (e) {}
+    try { window.gtag && window.gtag("event", ga, p); } catch (e) {}
+  };
+  // Origen de la visita (parámetros UTM de los anuncios), se guarda para toda la sesión
+  const origem = (() => {
+    const chaves = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
+    const q = new URLSearchParams(location.search), o = {};
+    try { Object.assign(o, JSON.parse(sessionStorage.getItem("pucara-utm") || "{}")); } catch (e) {}
+    chaves.forEach((k) => { if (q.get(k)) o[k] = q.get(k).slice(0, 120); });
+    try { sessionStorage.setItem("pucara-utm", JSON.stringify(o)); } catch (e) {}
+    return o;
+  })();
 
   /*  ── Galería ─────────────────────────────────────────────────────────────  */
   const gal = $("[data-galeria]");
@@ -18,7 +35,7 @@
 
     if (P.video) {
       const v = $(".galeria-item--video", gal);
-      v.innerHTML = `<video src="${P.video}" ${P.videoPoster ? `poster="${P.videoPoster}"` : ""} controls playsinline muted preload="metadata"></video>`;
+      v.innerHTML = `<video src="${B + P.video}" ${P.videoPoster ? `poster="${B + P.videoPoster}"` : ""} controls playsinline muted preload="metadata"></video>`;
     }
 
     const ir = (i) => {
@@ -173,13 +190,15 @@
   }
 
   const fechar = () => { preventa.classList.remove("aberta"); setTimeout(() => preventa.close(), 250); };
-  $("[data-abrir-preventa]", calc).addEventListener("click", () => {
-    pintar(n);
+  $$("[data-abrir-preventa]").forEach((b) => b.addEventListener("click", () => {
+    pintar(b.dataset.qtd || n);
+    const c0 = conta(n);
+    medir("InitiateCheckout", "begin_checkout", { value: c0.total, currency: "ARS", num_items: c0.n });
     if (typeof preventa.showModal === "function") preventa.showModal(); else preventa.setAttribute("open", "");
     document.documentElement.classList.add("modal-aberto");
     requestAnimationFrame(() => preventa.classList.add("aberta"));
     setTimeout(() => pf.elements.nombre.focus({ preventScroll: true }), 300);
-  });
+  }));
   $("[data-fechar-preventa]", preventa).addEventListener("click", fechar);
   preventa.addEventListener("click", (e) => { if (e.target === preventa) fechar(); });
   preventa.addEventListener("cancel", (e) => { e.preventDefault(); fechar(); });
@@ -220,6 +239,8 @@
         total: pesos(c.total),
         ahorro: pesos(c.ahorro),
         sena_20: pesos(c.sena),
+        pagina: location.pathname,
+        ...origem,
       };
       const assunto = `${P.assunto || "Nueva preventa"} · ${c.n} u. · ${c.tipo}`;
       const url = S.contato && S.contato.web3formsChave ? "https://api.web3forms.com/submit"
@@ -234,6 +255,8 @@
         const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corpo) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || r.status);
+        medir("Lead", "generate_lead", { value: c.total, currency: "ARS", num_items: c.n });
+        window.dispatchEvent(new CustomEvent("pucara:preventa-enviada", { detail: { n: c.n } }));
         const querSena = d.pago && d.pago.startsWith("Seña");
         if (querSena && P.mercadoPagoLink) {
           avisar(`¡Listo! Registramos tu preventa. Te llevamos a Mercado Pago para abonar la seña de ${pesos(c.sena)}.`, "ok");
